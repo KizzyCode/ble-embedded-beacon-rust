@@ -1,0 +1,30 @@
+# Since we use custom test script, disable the default build action
+build: false
+
+
+# General environment vars
+environment:
+  RUSTFLAGS: -D warnings
+  APPVEYOR_BUILD_WORKER_IMAGE: Ubuntu
+  matrix:
+    - FIRMWARE: nrf52840-ble-beacon
+      TARGET: thumbv7em-none-eabihf
+
+
+# Fail fast if one job in the matrix fails
+matrix:
+  fast_finish: true
+
+
+# Build app
+for:
+  - install:
+      - curl https://sh.rustup.rs -sSf -o rustup-init.sh
+      - sh rustup-init.sh -y --default-host x86_64-unknown-linux-gnu
+      - source $HOME/.cargo/env
+      - rustup target add "$TARGET"
+    test_script:
+      # Only build as we do not emulate the microcontroller to really run the code
+      - cd "$FIRMWARE" 
+      - cargo build --verbose
+      - cargo build --verbose --release
