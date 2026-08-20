@@ -7,7 +7,7 @@ environment:
   RUSTFLAGS: -D warnings
   APPVEYOR_BUILD_WORKER_IMAGE: Ubuntu
   matrix:
-    - FIRMWARE: nrf52840-ble-beacon
+    - FIRMWARE: nrf52840
       TARGET: thumbv7em-none-eabihf
 
 
