@@ -1,0 +1,36 @@
+[package]
+name = "nrf52840-ble-beacon"
+version = "0.0.1"
+edition = "2024"
+authors = ["KizzyCode Software Labs./Keziah Biermann <development@kizzycode.de>"]
+keywords = []
+categories = []
+description = "Provides a minimal implementation to send and receive BLE beacons"
+license = "BSD-2-Clause OR MIT"
+repository = "https://github.com/KizzyCode/embedded-ble-beacon-rust"
+readme = "README.md"
+
+
+[badges]
+appveyor = { repository = "KizzyCode/embedded-ble-beacon-rust" }
+
+
+[features]
+default = []
+
+
+[dependencies]
+cortex-m = "0.7.8"
+
+[dependencies.nrf52840-pac]
+version = "0.12.2"
+features = ["rt"]
+
+[dev-dependencies]
+
+
+[profile.release]
+overflow-checks = true
+
+[profile.bench]
+overflow-checks = true
